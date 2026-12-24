@@ -123,6 +123,15 @@ task clean      # Remove build artifacts
 
 A Claude Code skill file is included at [`docs/skill.md`](docs/skill.md) for interactive use with the Socket CLI. Copy it to `~/.claude/skills/socket-cli/skill.md` to enable the `/socket-cli` slash command.
 
+## GitHub Actions lockfile
+
+Every action used by the workflows is pinned to a commit in `.github/workflows/actions.lock`, and the `verify-lockfile` workflow fails if it is out of date. After adding a workflow or changing a `uses:` line, regenerate it and commit both together:
+
+```sh
+gh extension install github/gh-actions-lock
+gh actions-lock
+```
+
 ## License
 
 See [LICENSE](LICENSE).
